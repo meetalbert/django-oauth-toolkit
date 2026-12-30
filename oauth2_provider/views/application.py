@@ -6,6 +6,7 @@ from django.views.generic import (
 )
 
 from ..models import get_application_model
+from .pagination import ManagementPageMixin
 
 
 class ApplicationOwnerIsUserMixin(LoginRequiredMixin):
@@ -49,7 +50,7 @@ class ApplicationDetail(ApplicationOwnerIsUserMixin, DetailView):
     template_name = "oauth2_provider/application_detail.html"
 
 
-class ApplicationList(ApplicationOwnerIsUserMixin, ListView):
+class ApplicationList(ApplicationOwnerIsUserMixin, ManagementPageMixin, ListView):
     """
     List view for all the applications owned by the request.user
     """

@@ -1,0 +1,14 @@
+{% load i18n %}
+{% if previous_pk or next_pk or empty_page %}
+    <nav aria-label="{% trans 'List navigation' %}">
+        {% if previous_pk %}
+            <a rel="prev" href="{% querystring view.request.GET before=previous_pk after=None %}">{% trans "Previous" %}</a>
+        {% endif %}
+        {% if next_pk %}
+            <a rel="next" href="{% querystring view.request.GET after=next_pk before=None %}">{% trans "Next" %}</a>
+        {% endif %}
+        {% if empty_page %}
+            <a href="{% querystring view.request.GET before=None after=None %}">{% trans "Return to first page" %}</a>
+        {% endif %}
+    </nav>
+{% endif %}

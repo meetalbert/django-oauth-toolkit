@@ -3,9 +3,10 @@ from django.urls import reverse_lazy
 from django.views.generic import DeleteView, ListView
 
 from ..models import get_access_token_model
+from .pagination import ManagementPageMixin
 
 
-class AuthorizedTokensListView(LoginRequiredMixin, ListView):
+class AuthorizedTokensListView(LoginRequiredMixin, ManagementPageMixin, ListView):
     """
     Show a page where the current logged-in user can see his tokens so they can revoke them
     """

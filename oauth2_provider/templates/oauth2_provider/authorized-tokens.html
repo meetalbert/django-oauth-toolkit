@@ -16,8 +16,9 @@
             {% endfor %}
             </ul>
         {% empty %}
-            <li>{% trans "There are no authorized tokens yet." %}</li>
+            <li>{% if empty_page %}{% trans "This page is empty." %}{% else %}{% trans "There are no authorized tokens yet." %}{% endif %}</li>
         {% endfor %}
         </ul>
+        {% include "oauth2_provider/management_pages.html" %}
     </div>
 {% endblock %}

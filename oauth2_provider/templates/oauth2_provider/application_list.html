@@ -4,7 +4,9 @@
 {% block content %}
     <div class="block-center">
         <h3 class="block-center-heading">{% trans "Your applications" %}</h3>
-        {% if applications %}
+        {% if empty_page %}
+            <p>{% trans "This page is empty." %}</p>
+        {% elif applications %}
             <ul>
                 {% for application in applications %}
                     <li><a href="{{ application.get_absolute_url }}">{{ application.name }}</a></li>
@@ -15,5 +17,6 @@
         {% else %}
             <p>{% trans "No applications defined" %}. <a href="{% url 'oauth2_provider:register' %}">{% trans "Click here" %}</a> {% trans "if you want to register a new one" %}</p>
         {% endif %}
+        {% include "oauth2_provider/management_pages.html" %}
     </div>
 {% endblock content %}

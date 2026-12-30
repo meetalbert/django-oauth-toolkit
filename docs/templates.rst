@@ -147,7 +147,7 @@ This class inherits :class:`django.views.generic.edit.ListView`.
 
 This template gets passed the following template context variable:
 
-- ``applications`` - a :obj:`list` with all the applications, may be ``None``.
+- ``applications`` - applications belonging to this user, limited to the current page when enabled.
 
 
 application_form.html
@@ -224,7 +224,7 @@ This class inherits :class:`django.views.generic.edit.ListView`.
 
 This template gets passed the following template context variable:
 
-- ``authorized_tokens`` - a :obj:`list` with all the tokens that belong to applications that the user owns, may be ``None``.
+- ``authorized_tokens`` - the current user’s entries, limited to the current page when enabled.
 
 .. important::
     To override successfully this template you should provide links to revoke the token, example:
@@ -243,3 +243,19 @@ This template gets passed the following template context variable:
 .. important::
     To override successfully this template you should provide a form that posts to the same URL, example:
     ``<form method="post" action="">``
+Paging through management lists
+-------------------------------
+
+Both list views return all matching rows by default. To enable pagination,
+set ``OAUTH2_PROVIDER["MANAGEMENT_PAGE_SIZE"]`` to a positive integer such as
+50. The built-in templates then show Previous and Next links where applicable.
+Custom list templates should include the following after the list::
+
+    {% include "oauth2_provider/management_pages.html" %}
+
+When enabled, the named context variable and ``object_list`` contain only the
+current page as a list in ascending primary key order. Navigation reserves
+``before`` and ``after`` query parameters. It requires an orderable, stable,
+single-column primary key. Other query parameters are preserved. A removed
+boundary row does not shift the following page. Changes between requests can
+still affect results, and a stale empty page links back to the first page.
